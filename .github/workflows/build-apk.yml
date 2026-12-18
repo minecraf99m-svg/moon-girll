@@ -41,10 +41,15 @@ jobs:
       - name: Build release APK
         working-directory: android
         run: |
-          ./gradlew assembleRelease --no-daemon -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintVitalReportRelease || {
-            echo "Release build failed, falling back to debug build"
-            ./gradlew assembleDebug --no-daemon
-          }
+          chmod +x gradlew
+          if ! ./gradlew assembleRelease --no-daemon -x lintVitalRelease > ../build.log 2>&1; then
+            echo "Release failed, trying debug"
+            if ! ./gradlew assembleDebug --no-daemon > ../build2.log 2>&1; then
+              echo "::error::RELEASE LOG: $(grep -E 'error|Error|FAILED|What went wrong|Caused|requires|not found' ../build.log | head -15 | sed ':a;N;$!ba;s/\n/ | /g')"
+              echo "::error::DEBUG LOG: $(grep -E 'error|Error|FAILED|What went wrong|Caused|requires|not found' ../build2.log | head -15 | sed ':a;N;$!ba;s/\n/ | /g')"
+              exit 1
+            fi
+          fi
 
       - name: Sign APK
         run: |
