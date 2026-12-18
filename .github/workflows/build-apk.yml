@@ -26,8 +26,8 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          npm install @capacitor/core @capacitor/android @capacitor/app @capacitor/filesystem @capacitor/share
-          npm install -D @capacitor/cli
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/app@7 @capacitor/filesystem@7 @capacitor/share@7
+          npm install -D @capacitor/cli@7
 
       - name: Build web app
         run: npm run build
