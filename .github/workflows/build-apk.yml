@@ -45,7 +45,7 @@ jobs:
           if ! ./gradlew assembleRelease --no-daemon -x lintVitalRelease > ../build.log 2>&1; then
             echo "Release failed, trying debug"
             if ! ./gradlew assembleDebug --no-daemon > ../build2.log 2>&1; then
-              echo "::error::RELEASE LOG: $(grep -E 'error:|symbol|location|cannot find|incompatible|Execution failed' ../build.log | head -12 | sed ':a;N;$!ba;s/\n/ | /g')"
+              echo "::error::RELEASE LOG: $(grep -v '^$' ../build.log | grep -vE '^> Task|^Download|deprecat' | tail -25 | cut -c1-220 | sed ':a;N;$!ba;s/\n/ | /g')"
               echo "::error::DEBUG LOG: $(grep -E 'error|Error|FAILED|What went wrong|Caused|requires|not found' ../build2.log | head -15 | sed ':a;N;$!ba;s/\n/ | /g')"
               exit 1
             fi
